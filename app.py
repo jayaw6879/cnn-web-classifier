@@ -1,15 +1,21 @@
-from flask import Flask, render_template, request, send_file, redirect, url_for
-import os, uuid, io, json, base64, csv
+import os
+import gdown
+import uuid
+import io
+import json
+import base64
+import csv
 import numpy as np
 from datetime import datetime
 
+from flask import Flask, render_template, request, send_file, redirect, url_for
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Image as RLImage, Spacer, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet
 
-# 🔥 IMPORT BARU UNTUK MYSQL XAMPP
+# IMPORT UNTUK MYSQL XAMPP
 import mysql.connector
 
 app = Flask(__name__)
@@ -56,16 +62,34 @@ def load_csv_to_history():
                     "time": row['time']
                 })
 
-# Jalankan inisialisasi awal
+# Jalankan inisialisasi awal CSV
 create_csv()
 load_csv_to_history()
 
 # ===============================
-# MODEL
+# 🚀 PENGUNDUHAN & PEMUATAN MODEL CNN
 # ===============================
-model = load_model('model/cnn_model.h5', compile=False)
+# Pastikan folder 'model' tempat menaruh file .h5 sudah dibuat
+os.makedirs('model', exist_ok=True)
+model_path = 'model/cnn_model.h5'
+
+# Logika untuk mengunduh model secara otomatis jika belum ada di server cloud
+if not os.path.exists(model_path):
+    print("Mengunduh file model CNN dari Google Drive...")
+    file_id = '1AI1F4VzoJETUwcJc-LYx9vVQYo7dG83d'
+    url = f'https://drive.google.com/uc?id={file_id}'
+    
+    try:
+        gdown.download(url, model_path, quiet=False)
+    except Exception as e:
+        print(f"Gagal mengunduh model dari Google Drive: {e}")
+
+# Memuat model TensorFlow setelah dipastikan terunduh
+print("Memuat model TensorFlow...")
+model = load_model(model_path, compile=False)
 model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
 
+# Memuat index label kelas
 with open('model/labels.json') as f:
     class_indices = json.load(f)
 
@@ -119,7 +143,7 @@ def clear_history():
         writer = csv.writer(f)
         writer.writerow(['filename', 'original_name', 'label', 'confidence', 'time'])
         
-    # 🔥 4. KOSONGKAN TABEL DATABASE DI XAMPP
+    # 4. KOSONGKAN TABEL DATABASE DI XAMPP
     try:
         conn = mysql.connector.connect(**db_config)
         cursor = conn.cursor()
@@ -154,7 +178,7 @@ def delete_item(index):
             for item in history_data:
                 writer.writerow([item['image'], item['original_name'], item['label'], item['confidence'], item['time']])
 
-        # 🔥 4. HAPUS DATA DARI DATABASE XAMPP
+        # 4. HAPUS DATA DARI DATABASE XAMPP
         try:
             conn = mysql.connector.connect(**db_config)
             cursor = conn.cursor()
@@ -231,7 +255,7 @@ def predict():
         writer = csv.writer(f)
         writer.writerow([filename_only, original_filename, predicted_class, confidence, time_now])
 
-    # 🔥 3. SIMPAN KE DATABASE XAMPP (MYSQL)
+    # 3. SIMPAN KE DATABASE XAMPP (MYSQL)
     try:
         conn = mysql.connector.connect(**db_config)
         cursor = conn.cursor()

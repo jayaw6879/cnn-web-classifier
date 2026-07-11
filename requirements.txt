@@ -5,3 +5,4 @@ pillow
 mysql-connector-python
 reportlab
 gunicorn
+gdown
