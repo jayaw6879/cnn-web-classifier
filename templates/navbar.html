@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark glass-nav fixed-top">
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+            <span style="font-size: 22px;"></span>
+            <span>CNN Classifier</span>
+        </a>
+
+        <!-- TOGGLE MOBILE -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+
+                <li class="nav-item">
+                    <a class="nav-link nav-modern {% if request.path == '/' %}active{% endif %}" href="{{ url_for('index') }}">
+                        🏠 Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-modern {% if request.path == '/about' %}active{% endif %}" href="{{ url_for('about') }}">
+                        📘 Tentang
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-modern {% if request.path == '/history' %}active{% endif %}" href="{{ url_for('history') }}">
+                        🕘 Riwayat
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-modern {% if request.path == '/settings' %}active{% endif %}" href="{{ url_for('settings') }}">
+                        ⚙️ Pengaturan
+                    </a>
+                </li>
+
+                
+
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,10 @@
+Label,Rata-rata Akurasi (%),Jumlah Data,Akurasi Min (%),Akurasi Max (%)
+alam,87.05,40,55.36,100.0
+bangunan,89.13,46,34.91,100.0
+benda,75.53,2,51.25,99.81
+hewan,51.07,4,27.45,81.92
+kendaraan,96.22,32,47.78,100.0
+makanan,97.15,3,95.06,99.64
+metropolitan,90.49,9,67.56,99.86
+pasar,83.91,3,69.77,95.57
+taman,94.54,10,52.56,99.94
